@@ -86,13 +86,29 @@ input,textarea{background:#262a3dcc;color:#eee;border:1px solid #3a3f58;border-r
 #calc .cg button{padding:11px 0;font-size:17px;background:#2a2e44;border-radius:12px;border:0;color:#fff}
 #calc .cg .op{background:#3b4166}#calc .cg .eq{background:#10b981}#calc .cg .cl{background:#7a2a3a}#calc .cg .on{outline:2px solid #fff}
 #attchip{display:none;justify-content:space-between;align-items:center;gap:8px;font-size:13px;background:#0006;padding:6px 10px;border-radius:14px;margin-bottom:4px}#attchip button{padding:2px 10px;background:#2a2e44}
+
+/* tutorial v2 */
+#spot{position:fixed;z-index:40;border:3px solid #fbbf24;border-radius:18px;box-shadow:0 0 0 9999px #000a;pointer-events:none;transition:left .28s ease,top .28s ease,width .28s ease,height .28s ease}
+#spot.nt,#tip.nt{transition:none!important}
+#spot.act{animation:tglow 1.5s ease-in-out infinite}
+@keyframes tglow{50%{border-color:#fff;box-shadow:0 0 0 9999px #000a,0 0 18px 4px #fbbf2499}}
+#tip{position:fixed;left:14px;right:14px;z-index:41;background:#fff;color:#111;border-radius:20px;padding:14px 16px;font-size:15px;line-height:1.45;text-align:left;box-shadow:0 10px 30px #0006;opacity:0;transform:translateY(8px);transition:top .28s ease,opacity .22s ease,transform .22s ease}
+#tip.in{opacity:1;transform:none}
+#tip .tth{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#tpill{font-size:12px;font-weight:700;color:#5b3fe0;background:#5b3fe018;padding:3px 10px;border-radius:20px}
+#tdots{display:flex;gap:4px}#tdots i{width:7px;height:7px;border-radius:50%;background:#d4d4dc}#tdots i.on{background:#5b3fe0}
+#ttl{font-size:17px;font-weight:700;margin-bottom:2px}
+#tip .tb{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+#tip button{padding:10px 16px;font-size:15px;border-radius:12px}
+#tip button.ghost{background:#eceef4;color:#333}
 </style></head><body>
 <div id="splash"></div>
 <div id="auth" class="ov" style="z-index:55"><div class="sheet"><h3 style="margin-top:0">Welcome to Mentutoria</h3><input id="aem" type="email" placeholder="Email" autocomplete="email"><input id="apw" type="password" placeholder="Password (6+ characters)" style="margin-top:8px"><div id="aer" style="color:#f87171;min-height:20px;margin:6px 0;font-size:14px"></div><div style="display:flex;gap:8px"><button style="flex:1" onclick="doAuth('login')">Log in</button><button style="flex:1;background:#10b981" onclick="doAuth('signup')">Sign up free</button></div></div></div>
 <div id="newov" class="ov"><div class="sheet"><h3 style="margin-top:0">➕ New subject</h3><label style="font-size:14px;color:#aab">Subject name</label><input id="nsn" placeholder="e.g. Maths 101" style="margin:6px 0 10px"><label style="font-size:14px;color:#aab">Institution or exam, and class (optional)</label><input id="nsi" placeholder="(University / school / exam body), (class)" style="margin:6px 0 10px"><label style="font-size:14px;color:#aab">Exam date (optional)</label><input type="date" id="nsd" style="margin:6px 0 12px"><div style="display:flex;gap:8px"><button style="flex:1;background:#2a2e44" onclick="$('newov').classList.remove('on')">Cancel</button><button style="flex:1;background:#10b981" onclick="createSub()">Create</button></div></div></div>
 <div id="pqov" class="ov" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet"><h3 style="margin-top:0">🌐 Past questions</h3><div style="margin-bottom:10px;line-height:1.5">How many questions do you want? Big sets are made in batches of 10.</div><div id="pqn"></div><button style="width:100%;margin-top:12px;background:#8b5cf6" onclick="pqHow()">How many does my exam usually have?</button><button style="width:100%;margin-top:8px;background:#2a2e44" onclick="$('pqov').classList.remove('on')">Close</button></div></div>
-<div id="payov" class="ov" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet"><h3 style="margin-top:0">⭐ Mentutoria Premium</h3><div id="paytxt" style="line-height:1.6;margin-bottom:6px"></div><div style="font-size:30px;font-weight:700;margin:6px 0">₦2,300 <span style="font-size:15px;font-weight:400;color:#aab">for 30 days</span></div><button style="width:100%;margin-top:8px;background:#10b981" onclick="payNow()">Pay with Paystack</button><button style="width:100%;margin-top:8px" onclick="checkPay()">I have paid, check now</button><button style="width:100%;margin-top:8px;background:#2a2e44" onclick="$('payov').classList.remove('on')">Maybe later</button></div></div>
-<div id="tut" style="display:none"><div id="spot"></div><div id="tip"><div id="tt"></div><div class="tb"><button id="tn" onclick="ti++;tutTick()">Next</button><button id="tss" onclick="ti++;tutTick()">Skip step</button><button id="tsk" onclick="endTut()">Skip tutorial</button></div></div></div>
+<div id="payov" class="ov" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet"><h3 style="margin-top:0">⭐ Mentutoria Premium</h3><div id="paytxt" style="line-height:1.6;margin-bottom:6px"></div><div style="font-size:30px;font-weight:700;margin:6px 0"><span id="payprice">₦2,300</span> <span id="paydays" style="font-size:15px;font-weight:400;color:#aab">for 30 days</span></div><div id="paybank" style="display:none;text-align:left;background:#262a3d;border-radius:14px;padding:12px;margin:10px 0;line-height:1.9;font-size:15px"></div><div id="payrcpt" style="display:none;text-align:left"><input type="file" id="rfile" accept="image/*" style="display:none" onchange="pickRcpt(event)"><button style="width:100%;background:#8b5cf6" onclick="$('rfile').click()">📎 Attach receipt screenshot</button><div id="rfn" style="font-size:13px;color:#aab;margin:4px 0"></div><textarea id="rtxt" rows="3" placeholder="...or paste the receipt text here" style="margin:6px 0"></textarea><button id="rsend" style="width:100%;background:#10b981" onclick="sendRcpt()">Submit receipt for checking</button><div id="rres" style="margin:8px 0;line-height:1.5;text-align:center"></div></div><div style="text-align:left;margin-top:10px"><label style="font-size:14px;color:#aab">Have a voucher code?</label><div style="display:flex;gap:8px;margin-top:6px"><input id="vcode" placeholder="MT-XXXX-XXXX" autocapitalize="characters"><button style="background:#3d5fc4" onclick="redeem()">Redeem</button></div></div><div id="paystk" style="display:none"><button style="width:100%;margin-top:8px;background:#10b981" onclick="payNow()">Pay with Paystack</button><button style="width:100%;margin-top:8px" onclick="checkPay()">I have paid, check now</button></div><button id="payown" style="display:none;width:100%;margin-top:8px;background:#b4540a" onclick="openAdmin()">🛠 Owner tools</button><button style="width:100%;margin-top:8px;background:#2a2e44" onclick="$('payov').classList.remove('on')">Maybe later</button></div></div>
+<div id="adminov" class="ov" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet"><h3 style="margin-top:0">🛠 Owner tools</h3><div style="text-align:left;font-weight:700;margin:6px 0">Receipts to confirm</div><div id="adlist"></div><div style="text-align:left;font-weight:700;margin:16px 0 6px">Voucher codes</div><div style="display:flex;gap:8px"><input id="vcn" type="number" value="5" min="1" max="100" placeholder="How many"><input id="vcd" type="number" value="30" min="1" placeholder="Days each"></div><button style="width:100%;margin-top:8px;background:#8b5cf6" onclick="genVouch()">Generate codes</button><textarea id="vcout" rows="6" readonly style="margin-top:8px;display:none"></textarea><button style="width:100%;margin-top:8px;background:#3d5fc4" onclick="listVouch()">Show recent codes</button><button style="width:100%;margin-top:8px;background:#2a2e44" onclick="$('adminov').classList.remove('on')">Close</button></div></div>
+<div id="tut" style="display:none"><div id="spot"></div><div id="tip"><div class="tth"><span id="tpill"></span><span id="tdots"></span></div><div id="ttl"></div><div id="tt"></div><div class="tb"><button id="tn" onclick="tutGo(ti+1)">Next</button><button id="tres" class="ghost" onclick="tutResume()">Resume</button><button id="tmore" class="ghost" onclick="tutGuide()">See all shortcuts</button><button id="tss" class="ghost" onclick="tutGo(ti+1)">Skip step</button><button id="tsk" class="ghost" onclick="endTut()">End tour</button></div></div></div>
 
 <div id="home" class="screen on">
   <h1>Mentutoria</h1>
@@ -134,7 +150,7 @@ input,textarea{background:#262a3dcc;color:#eee;border:1px solid #3a3f58;border-r
   <label style="margin-top:14px;display:flex;gap:10px;align-items:center"><input type="checkbox" id="popc" style="width:24px;height:24px">Random pop quizzes while I use the app</label>
   <label style="margin-top:10px;display:flex;gap:10px;align-items:center"><input type="checkbox" id="svr" style="width:24px;height:24px">Data-saver: shrink photos before sending</label>
   <h3 style="margin:14px 0 8px;font-size:15px;color:#aab">☁️ Backup</h3><div id="bkst" style="font-size:13px;color:#9ab;margin-bottom:6px"></div><div style="display:flex;gap:8px"><button style="flex:1" onclick="syncUp(true)">Back up now</button><button style="flex:1;background:#2a2e44" onclick="cloudRestore()">Restore</button></div>
-  <button style="margin-top:10px;background:#2a2e44" onclick="startTut()">Replay tutorial</button>
+  <button style="margin-top:10px;background:#2a2e44" onclick="startTut()">Replay tutorial</button><button style="margin-top:8px;background:#2a2e44" onclick="tutGuide()">What do the shortcuts do?</button>
   <h3 style="margin:14px 0 8px;font-size:15px;color:#aab">Home wallpaper</h3><div class="opts" id="hw"></div>
   <div id="saved" style="margin:10px 0"></div>
   <button onclick="saveSet()">Save</button><button style="margin-top:10px" onclick="show('home')">Back</button>
@@ -382,46 +398,61 @@ async function pdfParts(f){if(!window.PDFLib)return[{b:f,from:0}];try{const src=
 function endSplash(){const sp=$('splash');if(!sp||sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(()=>{sp.remove();if(D.srv&&!D.tok)showAuth();else{refreshMe();if(!D.tut)startTut()}},700)}
 let sOK=0;setTimeout(()=>sOK=1,1200);$('splash').onclick=()=>{if(sOK)endSplash()};setTimeout(endSplash,11000);
 const TUT=[
-{s:'home',q:'#grid .app:last-child',t:'Tap + to add a subject, like “Maths 101”. Each subject can have its own school or exam body.',d:()=>D.subjects.length>0},
-{s:'home',q:'#grid .app',t:'Tip: HOLD an icon down to change its emoji, colour and wallpaper. Tap Next.',i:1},
-{s:'home',q:'#grid .app',t:'Now tap your subject to open its chat.',d:()=>$('chat').classList.contains('on')},
-{s:'chat',q:'#plus',t:'Tap + to add your textbook (a PDF or photos). This is your study material, and the AI teaches from it. Wait while it is read.',d:()=>!!D.subjects[cur].material},
-{s:'chat',q:'.comp',t:'Now ask something about it, like “Explain page 1”, and tap Send.',d:()=>D.subjects[cur].messages.length>0},
-{s:'chat',q:'#clip',t:'📎 is for ONE quick question. Snap a homework question and attach it. The AI reads it just for that question, and it never mixes into your textbook material.',i:1},
-{s:'chat',q:'.chips',t:'This row slides sideways and has 16 shortcuts. Next I will show you what each one does.',i:1},
-{s:'chat',c:'Quiz me',t:'🎯 Quiz me: the AI asks you ONE question from your material, waits for your answer, then corrects you. Like a mini test.',i:1},
-{s:'chat',c:'Summarize',t:'📝 Summarize: your material boiled down into simple points. Good for a quick look before class.',i:1},
-{s:'chat',c:'Revision plan',t:'📋 Revision plan: a short plan of what to study and in what order, built from your material.',i:1},
-{s:'chat',c:'Pop quiz',t:'⚡ Pop quiz: a quick surprise question to keep you sharp. Right answers earn XP. Pop quizzes can also appear by themselves, and you can switch that off in Settings.',i:1},
-{s:'chat',c:'Practice',t:'✍️ Practice: 5 tickable multiple-choice questions, easy to hard. Tick your answer and it marks you at once and gives XP.',i:1},
-{s:'chat',c:'Past questions',t:'🌐 Past questions: find out what your exam usually looks like (how many questions, how much time) so you can practise in that style.',i:1},
-{s:'chat',c:'Visualize',t:'📈 Visualize: makes an interactive picture with sliders, so you can play with an idea and watch what changes.',i:1},
-{s:'chat',c:'Flashcards',t:'🃏 Flashcards: cards made from your material. The ones you get wrong come back sooner (spaced repetition), so you remember for the long term.',i:1},
-{s:'chat',c:'Teach back',t:'🎓 Teach back: YOU explain a topic in your own words and the AI scores you out of 10. If you can teach it, you know it.',i:1},
-{s:'chat',c:'Exam',t:'⏳ Exam: set your exam date and your school or exam body. You get a countdown, and the app tracks your weak spots.',i:1},
-{s:'chat',c:'Course',t:'📚 Course: lists every topic in your material. Tap one to be taught it fully, then answer 5 questions to fill its mastery bar and earn XP.',i:1},
-{s:'chat',c:'Music',t:'🎵 Music: play your own songs while you study.',i:1},
-{s:'chat',c:'My material',t:'📄 My material: see every file you added, check what the AI actually read, and remove a wrong one.',i:1},
-{s:'chat',c:'Cheat sheet',t:'📑 Cheat sheet: one page of formulas, definitions and key facts from your material. Save it to Notes.',i:1},
-{s:'chat',c:'Notes',t:'📝 Notes: your saved answers. Tap 💾 Save under any good answer and it is kept here, for each subject.',i:1},
-{s:'chat',c:'Today',t:'📅 Today’s plan: picks 3 topics for today (nearest exam and weak spots first), with a Start button. It does not use your daily AI limit.',i:1},
-{s:'chat',q:'#chat .bar button:nth-of-type(2)',t:'🧮 Calculator: a scientific calculator that slides up over your chat, so you do not need to find your own. Great for physics and chemistry.',i:1},
-{s:'chat',q:'#chat .bar button:nth-of-type(3)',t:'🗺️ Map: turns your material into an adventure with levels to clear.',i:1},
-{s:'chat',q:'#chat .bar button:nth-of-type(4)',t:'🎨 Style: change this subject’s icon, colour and wallpaper.',i:1},
-{s:'home',q:'#dcb',t:'⚡ Daily challenge: a fresh set of questions every day. Study daily to keep your 🔥 streak going and earn XP.',i:1},
-{s:'home',q:'#games',t:'Quick games and study music, for breaks. Enjoy!',i:1},
-{s:'home',q:'#home>button:last-of-type',t:'⚙️ Settings: turn pop quizzes on or off, use Data-saver (smaller photos, less data), and back up your progress to your account ☁️ so you never lose it. You can replay this tutorial here any time.',i:1}];
-let lastTi=-1;
-let ti=-1,tt=null;
-function startTut(){D.tut=0;ti=0;$('tut').style.display='block';if(!tt)tt=setInterval(tutTick,400);if(!$('home').classList.contains('on')&&!$('chat').classList.contains('on'))show('home');tutTick()}
-function endTut(){D.tut=1;save();ti=-1;$('tut').style.display='none';clearInterval(tt);tt=null}
-function tutTick(){if(ti<0||$('splash'))return;const st=TUT[ti];if(!st)return endTut();
- let dn=false;try{dn=st.d&&st.d()}catch(e){}if(dn){ti++;return tutTick()}
- const on=document.querySelector('.screen.on').id;if(on!=st.s&&['home','chat','settings'].includes(on)){if(st.s=='chat'&&D.subjects[cur])openChat(cur);else if(st.s=='home')show('home')}
- const el=st.c?[...document.querySelectorAll('.chips button')].find(b=>b.textContent.includes(st.c)):document.querySelector(st.q),sp=$('spot'),tip=$('tip');if(!el||!$(st.s).classList.contains('on')){sp.style.display='none';return}
- if(st.c&&lastTi!=ti)el.scrollIntoView({inline:'center',block:'nearest'});lastTi=ti;const r=el.getBoundingClientRect();sp.style.cssText='display:block;left:'+(r.left-6)+'px;top:'+(r.top-6)+'px;width:'+(r.width+12)+'px;height:'+(r.height+12)+'px';
- $('tt').textContent='('+(ti+1)+'/'+TUT.length+') '+st.t;$('tn').style.display=st.i?'':'none';$('tss').style.display=st.i?'none':'';
- if(r.top>innerHeight/2){tip.style.top='90px';tip.style.bottom='auto'}else{tip.style.bottom='28px';tip.style.top='auto'}}
+{s:'home',q:'#grid .app:last-child',a:1,ttl:'Add a subject',t:'Tap Add and name your subject, like “Maths 101”.',d:()=>D.subjects.length>0},
+{s:'home',q:'#grid .app',a:1,ttl:'Open your subject',t:'Tap it to open its chat. Tip: hold the icon down to change its emoji and colour.',d:()=>$('chat').classList.contains('on')},
+{s:'chat',q:'#plus',a:1,ttl:'Add your textbook',t:'Tap + and pick a PDF or photos. The AI teaches from this, so wait while it reads.',d:()=>!!(D.subjects[cur]&&D.subjects[cur].material)},
+{s:'chat',q:'.comp',a:1,ttl:'Ask a question',t:'Try “Explain page 1”, then tap Send.',d:()=>!!(D.subjects[cur]&&D.subjects[cur].messages.length)},
+{s:'chat',q:'#clip',ttl:'Quick question with a photo',t:'Tap 📎 to attach a homework question for ONE answer. It never mixes into your textbook.'},
+{s:'chat',q:'.chips',ttl:'Your shortcuts',t:'Slide this row sideways for quizzes, flashcards, practice, past questions and more.',more:1},
+{s:'home',q:'#dcb',ttl:'Daily challenge',t:'New questions every day. Study daily to keep your 🔥 streak and earn XP.'},
+{s:'home',q:'#home>button:last-of-type',ttl:'Settings',t:'Pop quizzes on or off, data-saver and cloud backup ☁️. You can replay this tour there.'}];
+const TG={'quizme':'One question at a time from your material, then it corrects you.','summarize':'Your material boiled down to simple points.','revisionplan':'What to study, and in what order.','popquiz':'A quick surprise question. Right answers earn XP. Switch these off in Settings.','practice':'5 tickable multiple-choice questions, easy to hard, marked at once.','pastquestions':'See how your exam usually looks (questions, time) and practise in that style.','visualize':'An interactive picture with sliders, to play with an idea.','flashcards':'Cards from your material. The ones you get wrong come back sooner.','teachback':'You explain a topic in your own words and the AI scores you out of 10.','exam':'Set your exam date and school or exam body. Countdown plus your weak spots.','course':'Every topic in your material. Tap one to be taught it, then answer 5 questions to fill its mastery bar.','music':'Play your own songs while you study.','mymaterial':'See every file you added and remove a wrong one.','cheatsheet':'One page of formulas, definitions and key facts. Save it to Notes.','notes':'Your saved answers. Tap 💾 Save under any good answer.','todaysplan':'Picks 3 topics for today, nearest exam and weak spots first. Does not use your daily AI limit.','calculator':'A scientific calculator that slides up over your chat.','map':'Turns your material into an adventure with levels to clear.','style':'Change this subject’s icon, colour and wallpaper.'};
+let ti=-1,ttm=null,tsig='',tdi=-1,tscr=-1,tHid=0;
+const tkey=t=>t.toLowerCase().replace(/[^a-z]/g,'');
+function tutNav(s){const on=document.querySelector('.screen.on');if(on&&on.id===s)return;if(s==='home')show('home');else if(s==='chat'&&D.subjects[cur])openChat(cur)}
+function startTut(){D.tut=0;ti=0;tsig='';tdi=-1;tscr=-1;tHid=1;$('tut').style.display='block';$('tut').style.visibility='visible';$('tip').classList.remove('in');$('spot').style.display='none';
+ if(!$('home').classList.contains('on')&&!$('chat').classList.contains('on'))show('home');
+ if(!ttm){ttm=setInterval(tutTick,200);addEventListener('resize',tutTick)}tutTick()}
+function endTut(done){D.tut=1;save();ti=-1;clearInterval(ttm);ttm=null;removeEventListener('resize',tutTick);$('tut').style.display='none';$('tip').classList.remove('in');if(done===true)toast('🎉 You are all set. Happy studying!')}
+function tutGo(n){const st=TUT[n];if(!st){endTut(true);return}ti=n;tsig='';tutNav(st.s);tutTick()}
+function tutResume(){const st=TUT[ti];if(!st)return;tsig='';tutNav(st.s);tutTick()}
+function tutTick(){if(ti<0)return;const T=$('tut');
+ if($('splash')||document.querySelector('.ov.on')){T.style.visibility='hidden';tHid=1;tsig='';return}
+ T.style.visibility='visible';const st=TUT[ti];if(!st)return endTut(true);
+ try{if(st.d&&st.d())return tutGo(ti+1)}catch(e){}
+ if(st.s=='chat'&&!D.subjects[cur])return tutGo(ti+1);
+ const scr=document.querySelector('.screen.on'),here=!!scr&&scr.id==st.s,sp=$('spot'),tip=$('tip');
+ let el=here?document.querySelector(st.q):null,r=null;
+ if(el){if(tscr!=ti){tscr=ti;try{el.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}r=el.getBoundingClientRect();if(!r.width||!r.height)r=null}
+ const mode=!here?'pause':r?'target':'free';
+ const sig=[ti,mode,r?Math.round(r.left)+','+Math.round(r.top)+','+Math.round(r.width)+','+Math.round(r.height):'',innerHeight].join('|');
+ if(sig===tsig)return;tsig=sig;
+ const fresh=tHid||!tip.classList.contains('in');tHid=0;
+ $('tpill').textContent=mode=='pause'?'Tour paused':'Step '+(ti+1)+' of '+TUT.length;
+ if(tdi!==ti){tdi=ti;const d=$('tdots');d.innerHTML='';TUT.forEach((x,i)=>{const e=document.createElement('i');if(i<=ti)e.className='on';d.append(e)})}
+ $('ttl').textContent=mode=='pause'?'You left this screen':st.ttl;
+ $('tt').textContent=mode=='pause'?'Tap Resume to jump back and carry on.':st.t;
+ const last=ti==TUT.length-1;
+ $('tn').textContent=last?'Finish':'Next';$('tn').style.display=!st.a&&mode!='pause'?'':'none';
+ $('tss').style.display=st.a&&mode!='pause'?'':'none';$('tmore').style.display=st.more&&mode!='pause'?'':'none';$('tres').style.display=mode=='pause'?'':'none';
+ if(mode=='target'){const hid=sp.style.display!=='block';if(fresh||hid)sp.classList.add('nt');
+  sp.className=(sp.className.replace(/\bact\b/g,'')+(st.a?' act':'')).trim();
+  sp.style.cssText='display:block;left:'+(r.left-6)+'px;top:'+(r.top-6)+'px;width:'+(r.width+12)+'px;height:'+(r.height+12)+'px';
+  if(fresh||hid){void sp.offsetWidth;sp.classList.remove('nt')}}else sp.style.display='none';
+ if(fresh)tip.classList.add('nt');
+ const h=tip.offsetHeight,vh=innerHeight;let top;
+ if(r)top=r.top>vh*.5?r.top-6-h-14:r.bottom+6+14;else top=vh-h-20;
+ top=Math.max(10,Math.min(top,vh-h-10));tip.style.top=top+'px';
+ if(fresh){void tip.offsetWidth;tip.classList.remove('nt')}tip.classList.add('in')}
+function tutGuide(){let g=$('tutguide');
+ if(!g){g=document.createElement('div');g.id='tutguide';g.className='ov';g.onclick=e=>{if(e.target===g)g.classList.remove('on')};document.body.append(g)}
+ g.innerHTML='';const sh=mk('div',null,null);sh.className='sheet';g.append(sh);sh.append(mk('h3','Shortcuts guide','margin-top:0;font-size:18px;color:#fff'));
+ const row=(em,name,desc)=>{const d=mk('div',null,'display:flex;gap:12px;text-align:left;padding:10px 0;border-bottom:1px solid #ffffff14');d.append(mk('div',em,'font-size:22px;width:30px;text-align:center'));const b=mk('div');b.append(mk('div',name,'font-weight:700'));b.append(mk('div',desc,'font-size:14px;color:#aab;line-height:1.4'));d.append(b);sh.append(d)};
+ const part=(t)=>sh.append(mk('div',t,'text-align:left;font-size:13px;font-weight:700;color:#8b8fa8;margin:12px 0 0;text-transform:uppercase;letter-spacing:.05em'));
+ part('Shortcuts row');
+ document.querySelectorAll('#chat .chips button').forEach(b=>{const t=b.textContent.trim(),m=t.match(/^(\S+)\s+(.*)$/);if(m)row(m[1],m[2],TG[tkey(m[2])]||'')});
+ part('Top bar');row('🧮','Calculator',TG.calculator);row('🗺️','Map',TG.map);row('🎨','Style',TG.style);
+ sh.append(mk('button','Got it','width:100%;margin-top:14px;background:#10b981',()=>g.classList.remove('on')));g.classList.add('on')}
 function qParts(t){const re=/\[\[([QV])\]\]([\s\S]*?)\[\[\/\1\]\]/g,out=[];let i=0,m;while(m=re.exec(t)){out.push({x:t.slice(i,m.index)});if(m[1]=='V')out.push({v:m[2].replace(/^\s*```(?:html)?\s*|\s*```\s*$/g,'')});else{const z=fixJ(m[2]);out.push(z?{z}:{x:m[2]})}i=re.lastIndex}out.push({x:t.slice(i)});return out}
 function vcard(code){if(lazyV){const b=document.createElement('button');b.textContent='▶ Tap to load interactive visual';b.style.cssText='margin:8px 0;background:#ffffff22';b.onclick=()=>b.replaceWith(vcard(code));return b}const f=document.createElement('iframe');f.sandbox='allow-scripts';f.style.cssText='width:100%;height:340px;border:0;border-radius:12px;background:#fff;margin:8px 0';
  f.srcdoc=`<!DOCTYPE html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui,sans-serif;margin:10px;color:#111;background:#fff}input[type=range]{width:100%}input{font-size:16px}</style>`+code;return f}
@@ -518,7 +549,7 @@ function qHist(t){let n=0;return t.replace(/\[\[Q\]\]([\s\S]*?)\[\[\/Q\]\]/g,(m,
 function IH(s){const I=s&&s.inst;return I?'\n\nThe student studies at or for: '+I+'. Match that institution or exam body: use its usual level, terminology, course style and the format of its past questions. When asked for past questions, look for ones from that institution or exam body first and say the year and source of each; if none are found, say so honestly and write original questions in the same style. Never invent past questions or present an invented question as a real past question.':''}
 function ins(){return D.inst?'<span>🎓 '+esc(D.inst)+'</span>':''}
 $('inst').onchange=()=>{const v=$('inst').value.trim().slice(0,60);D.subjects[cur].inst=v;save();stats()};
-function showPay(){const a=D.acct;$('paytxt').textContent=a&&a.plan=='paid'?'You are Premium. '+a.days+' days left. Renewing adds 30 more days.':a&&a.plan=='trial'?'Your free trial has '+a.days+' days left. Premium gives you more daily AI use and keeps everything running after the trial.':'Your free week has ended. Pay once to unlock 30 days of Mentutoria.';$('payov').classList.add('on')}
+function showPay(){const a=D.acct;$('paytxt').textContent=a&&a.plan=='paid'?'You are Premium. '+a.days+' days left. Renewing adds 30 more days.':a&&a.plan=='trial'?'Your free trial has '+a.days+' days left. Premium gives you more daily AI use and keeps everything running after the trial.':'Your free week has ended. Pay once to unlock 30 days of Mentutoria.';$('payov').classList.add('on');payInfo()}
 async function payNow(){try{const r=await fetch(D.srv+'/pay',{method:'POST',headers:{Authorization:'Bearer '+D.tok}}),j=await r.json();if(!r.ok||!j.url){toast(j.error||'Could not start the payment');return}D.pref=j.ref;save();window.open(j.url,'_blank')}catch(e){toast('Could not reach the server')}}
 async function checkPay(quiet){if(!D.pref){if(!quiet)toast('Tap Pay with Paystack first');return}
  try{const r=await fetch(D.srv+'/pay/verify',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+D.tok},body:JSON.stringify({ref:D.pref})}),j=await r.json();
@@ -684,4 +715,57 @@ function openPlan(){const sh=ovOpen('planov');sh.append(mk('h3','📅 Today’s 
 /* --- Data-saver: shrink photos before sending --- */
 async function shrink(b){try{if(!/^image\/(jpeg|png|webp)/.test(b.type)||b.size<250000)return b;const im=await createImageBitmap(b),k=Math.min(1,1500/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
  const o=await new Promise(r=>c.toBlob(r,'image/jpeg',.78));return o&&o.size<b.size?o:b}catch(e){return b}}
+
+/* --- Bank transfer, receipts, vouchers, owner tools --- */
+let PI=null,RIMG=null;
+async function payInfo(){if(!D.srv||!D.tok)return;
+ try{const r=await fetch(D.srv+'/pay/info',{headers:{Authorization:'Bearer '+D.tok}});if(!r.ok)throw 0;PI=await r.json();drawPay()}catch(e){$('paystk').style.display='block'}}
+function copyTxt(t){try{navigator.clipboard.writeText(t);toast('Copied')}catch(e){toast('Press and hold to copy')}}
+function drawPay(){const p=PI;if(!p)return;$('payprice').textContent=p.price;$('paydays').textContent='for '+p.days+' days';
+ const bx=$('paybank');bx.innerHTML='';
+ if(p.bank){bx.style.display='block';
+  const row=(l,v,cp)=>{const d=mk('div',null,'display:flex;justify-content:space-between;align-items:center;gap:8px');d.append(mk('span',l+':','color:#aab'));d.append(mk('b',v,'flex:1;text-align:right;word-break:break-all'));if(cp)d.append(mk('button','Copy','padding:4px 10px;font-size:13px;background:#3d5fc4',()=>copyTxt(v)));bx.append(d)};
+  bx.append(mk('div','Pay by bank transfer','font-weight:700;margin-bottom:4px'));
+  if(p.bank.bank)row('Bank',p.bank.bank);row('Account number',p.bank.number,1);row('Account name',p.bank.name);row('Put this in the remark',p.code,1);
+  bx.append(mk('div','After paying, attach your receipt below.','font-size:13px;color:#aab;margin-top:6px'));
+  $('payrcpt').style.display='block'}else{bx.style.display='none';$('payrcpt').style.display='none'}
+ $('paystk').style.display=p.paystack?'block':'none';$('payown').style.display=p.owner?'block':'none'}
+function pickRcpt(e){const f=e.target.files[0];e.target.value='';if(!f)return;if(!/^image\//.test(f.type)){toast('Please attach a screenshot or photo');return}RIMG=f;$('rfn').textContent='📎 '+f.name}
+async function sendRcpt(){if(!D.srv||!D.tok){toast('Log in first');return}
+ const txt=$('rtxt').value.trim();if(!RIMG&&txt.length<20){toast('Attach the receipt screenshot or paste its text');return}
+ const btn=$('rsend'),res=$('rres');btn.disabled=true;btn.textContent='Checking your receipt...';res.textContent='';
+ try{let image='',mime='';if(RIMG){const bl=await shrink(RIMG);image=await b64(bl);mime=/^image\/(jpeg|png|webp)$/.test(bl.type)?bl.type:'image/jpeg'}
+  const r=await fetch(D.srv+'/pay/receipt',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+D.tok},body:JSON.stringify({image,mime,text:txt.slice(0,3000)})});
+  if(r.status==401){D.tok='';save();showAuth();return}
+  const j=await r.json().catch(()=>({}));const ok=j.status=='provisional'||j.status=='approved';
+  res.style.color=ok?'#34d399':j.status=='pending'?'#fbbf24':'#f87171';res.textContent=j.message||j.error||'Something went wrong. Try again.';
+  if(ok){RIMG=null;$('rfn').textContent='';$('rtxt').value='';refreshMe()}}
+ catch(e){res.style.color='#f87171';res.textContent='Could not reach the server. Check your internet.'}
+ btn.disabled=false;btn.textContent='Submit receipt for checking'}
+async function redeem(){if(!D.srv||!D.tok){toast('Log in first');return}const c=$('vcode').value.trim();if(!c){toast('Type your code first');return}
+ try{const r=await fetch(D.srv+'/pay/redeem',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+D.tok},body:JSON.stringify({code:c})});
+  if(r.status==401){D.tok='';save();showAuth();return}
+  const j=await r.json().catch(()=>({}));toast(j.message||j.error||'Something went wrong');if(j.ok){$('vcode').value='';refreshMe();$('payov').classList.remove('on')}}
+ catch(e){toast('Could not reach the server')}}
+async function adm(path,method,body){const r=await fetch(D.srv+'/admin/'+path,{method:method||'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+D.tok},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw j.error||'Error';return j}
+function openAdmin(){$('payov').classList.remove('on');$('adminov').classList.add('on');drawAdmin()}
+async function drawAdmin(){const L=$('adlist');L.textContent='Loading...';
+ try{const j=await adm('pending');L.innerHTML='';if(!j.items.length)L.append(mk('div','Nothing waiting. 🎉','color:#aab;padding:6px 0'));
+  j.items.forEach(it=>{const c=mk('div',null,'text-align:left;background:#262a3d;border-radius:14px;padding:12px;margin:8px 0;font-size:14px;line-height:1.6;word-break:break-word');
+   c.append(mk('div',it.email+' · '+(it.status=='provisional'?'access on, confirm it':'needs your check'),'font-weight:700'));
+   c.append(mk('div','Amount: '+(it.amount==null?'?':it.amount)+' · Ref: '+(it.reference||'none')));
+   c.append(mk('div','From: '+(it.sender||'?')+' → '+(it.recipient||'?')));
+   c.append(mk('div','Date: '+(it.date||'?')+' · Code in remark: '+(it.codeMatch?'yes':'no')));
+   if(it.notes)c.append(mk('div',it.notes,'color:#fbbf24'));
+   const im=mk('div');c.append(im);
+   const row=mk('div',null,'display:flex;gap:6px;margin-top:8px;flex-wrap:wrap');
+   if(it.hasImg)row.append(mk('button','View receipt','flex:1;padding:8px;font-size:14px;background:#3d5fc4',async()=>{try{const g=await adm('img?id='+encodeURIComponent(it.id));im.innerHTML='';const x=document.createElement('img');x.src='data:'+g.mime+';base64,'+g.data;x.style.cssText='max-width:100%;border-radius:10px;margin-top:8px';im.append(x)}catch(e){toast(String(e))}}));
+   row.append(mk('button','✅ Approve','flex:1;padding:8px;font-size:14px;background:#10b981',()=>decide(it.id,'approve')));
+   row.append(mk('button','❌ Reject','flex:1;padding:8px;font-size:14px;background:#dc2626',()=>decide(it.id,'reject')));
+   c.append(row);L.append(c)})}
+ catch(e){L.textContent=String(e)}}
+async function decide(id,a){if(a=='reject'&&!confirm('Reject this payment? Their Premium access will be switched off.'))return;
+ try{await adm('decide','POST',{id,action:a});toast(a=='approve'?'Approved: 30 days added':'Rejected');drawAdmin()}catch(e){toast(String(e))}}
+async function genVouch(){const o=$('vcout');try{const j=await adm('vouchers','POST',{count:+$('vcn').value||1,days:+$('vcd').value||30});o.style.display='block';o.value=j.codes.join('\n');toast(j.codes.length+' codes ready ('+j.days+' days each)')}catch(e){toast(String(e))}}
+async function listVouch(){const o=$('vcout');try{const j=await adm('vouchers');o.style.display='block';o.value=j.items.map(i=>{const c=i.code.replace(/^MT(.{4})(.{4})$/,'MT-$1-$2');return c+' · '+i.days+'d · '+(i.used?'USED by '+(i.by||'?'):'unused')}).join('\n')||'No codes yet.'}catch(e){toast(String(e))}}
 </script></body></html>
