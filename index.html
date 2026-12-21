@@ -2,6 +2,23 @@
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#1a1c29"><title>Mentutoria</title>
+<meta name="description" content="Mentutoria: your AI tutor for your own textbooks. Quizzes, flashcards, past questions and a daily challenge.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mentutoria">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mentutoria">
+<meta property="og:title" content="Mentutoria: your AI tutor">
+<meta property="og:description" content="Upload your textbook and get quizzes, flashcards, past questions and a daily challenge.">
+<meta property="og:url" content="https://mentutoria.studybuddy0.workers.dev/">
+<meta property="og:image" content="https://mentutoria.studybuddy0.workers.dev/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mentutoria app icon with the words: Your AI tutor for your own textbooks">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mentutoria: your AI tutor">
+<meta name="twitter:description" content="Upload your textbook and get quizzes, flashcards, past questions and a daily challenge.">
+<meta name="twitter:image" content="https://mentutoria.studybuddy0.workers.dev/og-image.png">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -768,4 +785,11 @@ async function decide(id,a){if(a=='reject'&&!confirm('Reject this payment? Their
  try{await adm('decide','POST',{id,action:a});toast(a=='approve'?'Approved: 30 days added':'Rejected');drawAdmin()}catch(e){toast(String(e))}}
 async function genVouch(){const o=$('vcout');try{const j=await adm('vouchers','POST',{count:+$('vcn').value||1,days:+$('vcd').value||30});o.style.display='block';o.value=j.codes.join('\n');toast(j.codes.length+' codes ready ('+j.days+' days each)')}catch(e){toast(String(e))}}
 async function listVouch(){const o=$('vcout');try{const j=await adm('vouchers');o.style.display='block';o.value=j.items.map(i=>{const c=i.code.replace(/^MT(.{4})(.{4})$/,'MT-$1-$2');return c+' · '+i.days+'d · '+(i.used?'USED by '+(i.by||'?'):'unused')}).join('\n')||'No codes yet.'}catch(e){toast(String(e))}}
+
+/* --- Installable app: offline helper + home-screen shortcuts --- */
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+(function(){const go=new URLSearchParams(location.search).get('go');if(!go)return;
+ const M={daily:()=>daily(),maths:()=>game('m'),flags:()=>game('f'),capitals:()=>game('c'),music:()=>openMusic()};if(!M[go])return;
+ try{history.replaceState(null,'',location.pathname)}catch(e){}
+ let n=0;const t=setInterval(()=>{if(++n>150){clearInterval(t);return}if($('splash')||document.querySelector('.ov.on:not(#inst)'))return;clearInterval(t);try{closeInst()}catch(e){}try{M[go]()}catch(e){}},400)})();
 </script></body></html>
