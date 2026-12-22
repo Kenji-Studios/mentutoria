@@ -59,7 +59,7 @@ input,textarea{background:#262a3dcc;color:#eee;border:1px solid #3a3f58;border-r
 .sheet h3{margin:12px 0 8px;font-size:15px;color:#aab}
 .opts{display:flex;flex-wrap:wrap;gap:8px}.opts div{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;border:3px solid transparent;background:#2a2e44}
 .opts .sel{border-color:#fff}
-#inst .sheet{text-align:center}#inst p{margin:10px 0;color:#bcd}
+#instov .sheet{text-align:center}#instov p{margin:10px 0;color:#bcd}
 #stats{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;margin-bottom:4px}#stats span{background:#0006;padding:6px 10px;border-radius:14px}
 #mp{flex:1;overflow:auto;display:flex;flex-direction:column-reverse;align-items:center;padding:24px 0}
 .node{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;background:#2a2e44;border:3px solid #fff4;position:relative;flex:none}
@@ -180,11 +180,11 @@ input,textarea{background:#262a3dcc;color:#eee;border:1px solid #3a3f58;border-r
   <div style="display:flex;gap:8px;margin-top:16px"><button style="flex:1;background:#6b2a2a" onclick="delSub()">Delete</button><button style="flex:1" onclick="closeSheet()">Done</button></div>
 </div></div>
 
-<div id="inst" class="ov"><div class="sheet">
+<div id="instov" class="ov"><div class="sheet">
   <div style="font-size:48px">📲</div><h2>Install Mentutoria</h2>
   <p>Add it to your home screen so it opens like a normal app.</p>
   <button id="instBtn" style="width:100%;display:none">Install to home screen</button>
-  <ol id="manual" style="text-align:left;margin:10px 0 10px 22px;color:#bcd;line-height:1.8"><li>Tap the <b>⋮</b> menu at the top-right of Chrome</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b>)</li><li>Tap <b>Install</b> or <b>Add</b></li></ol><p id="ios" style="display:none">On iPhone: tap the <b>Share</b> button, then <b>Add to Home Screen</b>.</p>
+  <ol id="manual" style="text-align:left;margin:10px 0 10px 22px;color:#bcd;line-height:1.8"><li>Tap the <b>⋮</b> menu at the top-right of Chrome</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b>)</li><li>Tap <b>Install</b> or <b>Add</b></li></ol><p id="ios" style="display:none">On iPhone: tap the <b>Share</b> button, then <b>Add to Home Screen</b>.</p><p id="inapp" style="display:none">This looks like an in-app browser (like WhatsApp). Tap the <b>⋮</b> menu and choose <b>Open in Chrome</b>, then tap Install again.</p><p style="font-size:13px;color:#9aa">Already installed? Open Mentutoria from your home screen instead.</p>
   <button style="background:#2a2e44;width:100%" onclick="closeInst()">Not now</button>
 </div></div>
 
@@ -580,10 +580,11 @@ async function pastQ(n){$('pqov').classList.remove('on');if(busy){toast('Please 
  while(left>0){const k=Math.min(10,left);part++;await ask('Find free past exam questions or worked examples online on my material, then give me '+k+' objective practice questions based on them'+(part>1?' (a new set, do not repeat earlier questions)':'')+'.',1);left-=k;if(D.subjects[cur]!==s||!$('chat').classList.contains('on'))break}}
 function pqHow(){$('pqov').classList.remove('on');ask('Search the web: how many questions does my exam usually have, and how long is it? Use my institution or exam body, and tell me where you found it. If you cannot find it, say so honestly.',1)}
 let dp=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-function popup(f){if(standalone||(!f&&sessionStorage.sbNo))return;$('inst').classList.add('on');const ios=/iPhone|iPad/.test(navigator.userAgent);$('instBtn').style.display=dp?'block':'none';$('manual').style.display=dp||ios?'none':'block';$('ios').style.display=ios&&!dp?'block':'none'}
-function closeInst(){sessionStorage.sbNo=1;$('inst').classList.remove('on')}
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;popup()});
-$('instBtn').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null}closeInst()};
+function popup(f){if(standalone||(!f&&(sessionStorage.sbNo||!D.tut||ti>=0)))return;const ua=navigator.userAgent,ios=/iPhone|iPad/.test(ua),inapp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|MiuiBrowser|UCBrowser|; wv\)/.test(ua);$('instov').classList.add('on');$('instBtn').style.display=dp?'block':'none';$('manual').style.display=dp||ios||inapp?'none':'block';$('ios').style.display=ios&&!dp?'block':'none';$('inapp').style.display=inapp&&!dp&&!ios?'block':'none'}
+function closeInst(){sessionStorage.sbNo=1;$('instov').classList.remove('on')}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;popup($('instov').classList.contains('on')?1:0)});
+$('instBtn').onclick=async()=>{if(dp){try{dp.prompt();await dp.userChoice}catch(e){}dp=null}closeInst()};
+addEventListener('appinstalled',()=>{dp=null;$('ibtn').style.display='none';closeInst();toast('✅ Mentutoria installed')});
 if(standalone)$('ibtn').style.display='none';setTimeout(popup,1500);
 home();
 
@@ -791,5 +792,6 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 (function(){const go=new URLSearchParams(location.search).get('go');if(!go)return;
  const M={daily:()=>daily(),maths:()=>game('m'),flags:()=>game('f'),capitals:()=>game('c'),music:()=>openMusic()};if(!M[go])return;
  try{history.replaceState(null,'',location.pathname)}catch(e){}
- let n=0;const t=setInterval(()=>{if(++n>150){clearInterval(t);return}if($('splash')||document.querySelector('.ov.on:not(#inst)'))return;clearInterval(t);try{closeInst()}catch(e){}try{M[go]()}catch(e){}},400)})();
+ let n=0;const t=setInterval(()=>{if(++n>150){clearInterval(t);return}if($('splash')||document.querySelector('.ov.on:not(#instov)'))return;clearInterval(t);try{closeInst()}catch(e){}try{M[go]()}catch(e){}},400)})();
 </script></body></html>
+ 
